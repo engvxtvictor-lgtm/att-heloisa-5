@@ -1,0 +1,183 @@
+# 1. Quantidade de dígitos
+def contar_digitos(numero):
+    return len(str(abs(numero)))
+
+
+# 2. Reverso do número
+def reverter_numero(numero):
+    return int(str(numero)[::-1])
+
+
+# 3. Data com mês por extenso
+def data_por_extenso(data):
+    meses = [
+        "janeiro", "fevereiro", "março", "abril",
+        "maio", "junho", "julho", "agosto",
+        "setembro", "outubro", "novembro", "dezembro"
+    ]
+    try:
+        d, m, a = map(int, data.split("/"))
+        if 1 <= m <= 12 and 1 <= d <= 31:
+            return f"{d} de {meses[m-1]} de {a}"
+        else:
+            return None
+    except:
+        return None
+
+
+# 4. Desenhar moldura
+def desenhar_moldura(linhas=1, colunas=1):
+    linhas = max(1, min(linhas, 20))
+    colunas = max(1, min(colunas, 20))
+
+    for i in range(linhas):
+        if i == 0 or i == linhas - 1:
+            print("+" + "-" * (colunas - 2) + "+") if colunas > 1 else print("+")
+        else:
+            print("|" + " " * (colunas - 2) + "|") if colunas > 1 else print("|")
+
+
+
+# 5. Conversão de temperatura
+
+def celsius_para_fahrenheit(c):
+    return (c * 9/5) + 32
+
+def fahrenheit_para_celsius(f):
+    return (f - 32) * 5/9
+
+def menu_temperatura():
+    print("\n1 - Celsius → Fahrenheit")
+    print("2 - Fahrenheit → Celsius")
+    op = input("Escolha: ")
+
+    if op == "1":
+        c = float(input("Digite °C: "))
+        print("Resultado:", celsius_para_fahrenheit(c))
+    elif op == "2":
+        f = float(input("Digite °F: "))
+        print("Resultado:", fahrenheit_para_celsius(f))
+
+
+# 6. Fibonacci (
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)
+
+def mostrar_fibonacci(n):
+    for i in range(n):
+        print(fibonacci(i), end=" ")
+    print()
+
+
+# =========================
+# 7. Número perfeito
+# =========================
+def eh_perfeito(num):
+    soma = sum(i for i in range(1, num) if num % i == 0)
+    return soma == num
+
+def listar_perfeitos(n):
+    for i in range(1, n+1):
+        if eh_perfeito(i):
+            print(i)
+
+
+# 8. Conversão 24h → 12h
+def converter_hora(h, m):
+    periodo = "A" if h < 12 else "P"
+    h = h % 12
+    if h == 0:
+        h = 12
+    return h, m, periodo
+
+def mostrar_hora(h, m, p):
+    sufixo = "A.M." if p == "A" else "P.M."
+    print(f"{h}:{m:02d} {sufixo}")
+
+
+
+# 9. Valor pagamento
+def valor_pagamento(valor, dias_atraso):
+    if dias_atraso == 0:
+        return valor
+    return valor + (valor * 0.03) + (valor * 0.001 * dias_atraso)
+
+def sistema_pagamentos():
+    total = 0
+    qtd = 0
+
+    while True:
+        valor = float(input("Valor da prestação (0 para sair): "))
+        if valor == 0:
+            break
+        dias = int(input("Dias em atraso: "))
+
+        pagamento = valor_pagamento(valor, dias)
+        print("Valor a pagar:", pagamento)
+
+        total += pagamento
+        qtd += 1
+
+    print("Relatório:")
+    print("Quantidade:", qtd)
+    print("Total pago:", total)
+
+
+# 10. CRUD Lanchonete
+pedidos = []
+
+def cadastrar_pedido():
+    nome = input("Nome: ")
+    item = input("Item: ")
+    qtd = int(input("Quantidade: "))
+    preco = float(input("Preço unitário: "))
+
+    pedidos.append({
+        "nome": nome,
+        "item": item,
+        "qtd": qtd,
+        "preco": preco
+    })
+
+def listar_pedidos():
+    for i, p in enumerate(pedidos):
+        total = p["qtd"] * p["preco"]
+        print(f"{i} - {p['nome']} | {p['item']} | {p['qtd']} | Total: {total}")
+
+def atualizar_pedido():
+    listar_pedidos()
+    i = int(input("Índice do pedido: "))
+    if 0 <= i < len(pedidos):
+        pedidos[i]["item"] = input("Novo item: ")
+        pedidos[i]["qtd"] = int(input("Nova quantidade: "))
+
+def remover_pedido():
+    listar_pedidos()
+    i = int(input("Índice para remover: "))
+    if 0 <= i < len(pedidos):
+        pedidos.pop(i)
+
+
+def menu_lanchonete():
+    while True:
+        print("\n1 - Cadastrar")
+        print("2 - Listar")
+        print("3 - Atualizar")
+        print("4 - Remover")
+        print("5 - Sair")
+
+        op = input("Escolha: ")
+
+        if op == "1":
+            cadastrar_pedido()
+        elif op == "2":
+            listar_pedidos()
+        elif op == "3":
+            atualizar_pedido()
+        elif op == "4":
+            remover_pedido()
+        elif op == "5":
+            break
+
